@@ -107,56 +107,78 @@
                 </div>
             </div>
 
-            <!-- Carrossel de Imagens de Alta Resolução -->
-            <div class="hero-carousel" aria-label="Imagens do Resort">
-                <!-- Uma foto de cada área do resort (os quartos ficam na seção Acomodações) -->
-                <div class="hero-slide active">
-                    <img src="fotos/galeria/fachada.webp" alt="Fachada e acesso principal do Flor de Sal Hotel">
+            <!-- Carrossel Cinematográfico de Vídeos do Resort -->
+            <div class="hero-carousel" aria-label="Vídeos do Resort" aria-roledescription="carrossel">
+                <!-- HUD superior direito: legenda animada + botão pausar/reproduzir -->
+                <div class="hero-media-hud">
+                    <div class="hero-slide-badge" id="hero-slide-badge" aria-live="polite">
+                        <span class="hero-live-dot" aria-hidden="true"></span>
+                        <span class="hero-slide-label" id="hero-slide-label">Fachada &amp; Chegada</span>
+                    </div>
+                    <button type="button" class="hero-play-toggle" id="hero-play-toggle" aria-label="Pausar carrossel de vídeos" aria-pressed="false" title="Pausar / Reproduzir">
+                        <i data-lucide="pause"></i>
+                    </button>
                 </div>
-                <div class="hero-slide">
-                    <img src="fotos/galeria/lobby.webp" alt="Lobby aberto com vista para os jardins e piscinas" loading="lazy">
+
+                <!-- Slides de vídeo otimizados com poster instantâneo e carregamento sob demanda -->
+                <div class="hero-slide active" data-title="Fachada & Chegada" data-duration="9500">
+                    <video class="hero-video" poster="videos/posters/fachada.webp" muted loop playsinline autoplay preload="auto" aria-label="Vídeo da fachada e chegada ao Flor de Sal Hotel">
+                        <source src="videos/fachada.mp4" type="video/mp4">
+                    </video>
                 </div>
-                <div class="hero-slide">
-                    <img src="fotos/galeria/area-de-lazer.webp" alt="Piscina da área de lazer cercada por coqueiros" loading="lazy">
+                <div class="hero-slide" data-title="Área de Lazer" data-duration="6500">
+                    <video class="hero-video" poster="videos/posters/area-de-lazer.webp" muted loop playsinline preload="none" data-src="videos/area-de-lazer.mp4" aria-label="Vídeo da área de lazer e espreguiçadeiras na piscina"></video>
                 </div>
-                <div class="hero-slide">
-                    <img src="fotos/galeria/bar-molhado.webp" alt="Bar molhado no centro da piscina" loading="lazy">
+                <div class="hero-slide" data-title="Piscina Principal" data-duration="6500">
+                    <video class="hero-video" poster="videos/posters/piscina-lazer.webp" muted loop playsinline preload="none" data-src="videos/piscina-lazer.mp4" aria-label="Vídeo da piscina principal cercada por coqueiros"></video>
                 </div>
-                <div class="hero-slide">
-                    <img src="fotos/galeria/area-externa-dia.webp" alt="Jardim com espreguiçadeiras-ninho à sombra dos coqueiros" loading="lazy">
+                <div class="hero-slide" data-title="Percurso — Piscinas & Bar Molhado" data-duration="10000">
+                    <video class="hero-video" poster="videos/posters/percurso-area-externa.webp" muted loop playsinline preload="none" data-src="videos/percurso-area-externa.mp4" aria-label="Vídeo de percurso 3D pela área externa, piscinas e bar molhado"></video>
                 </div>
-                <div class="hero-slide">
-                    <img src="fotos/galeria/restaurante.webp" alt="Restaurante com pergolado e grandes aberturas para o jardim" loading="lazy">
+                <div class="hero-slide" data-title="Restaurante de Dia" data-duration="6500">
+                    <video class="hero-video" poster="videos/posters/restaurante-dia.webp" muted loop playsinline preload="none" data-src="videos/restaurante-dia.mp4" aria-label="Vídeo do restaurante do resort durante o dia"></video>
                 </div>
-                <div class="hero-slide">
-                    <img src="fotos/galeria/espaco-kids.webp" alt="Espaço kids com playground ao ar livre" loading="lazy">
+                <div class="hero-slide" data-title="Restaurante à Noite" data-duration="6500">
+                    <video class="hero-video" poster="videos/posters/restaurante-noite.webp" muted loop playsinline preload="none" data-src="videos/restaurante-noite.mp4" aria-label="Vídeo do restaurante do resort à noite"></video>
                 </div>
-                <div class="hero-slide">
-                    <img src="fotos/galeria/quadra-poliesportiva.webp" alt="Quadra poliesportiva e quadra de vôlei de areia" loading="lazy">
+                <div class="hero-slide" data-title="Varanda dos Quartos" data-duration="6500">
+                    <video class="hero-video" poster="videos/posters/varanda-quarto.webp" muted loop playsinline preload="none" data-src="videos/varanda-quarto.mp4" aria-label="Vídeo da vista a partir da varanda dos quartos"></video>
                 </div>
-                <div class="hero-slide">
-                    <img src="fotos/galeria/corredor-dormitorio.webp" alt="Corredor do bloco de hospedagem com jardim interno de cactos" loading="lazy">
+                <div class="hero-slide" data-title="Espaço Kids" data-duration="6500">
+                    <video class="hero-video" poster="videos/posters/espaco-kids.webp" muted loop playsinline preload="none" data-src="videos/espaco-kids.mp4" aria-label="Vídeo do espaço kids com playground ao ar livre"></video>
+                </div>
+                <div class="hero-slide" data-title="Quadra Poliesportiva" data-duration="6500">
+                    <video class="hero-video" poster="videos/posters/quadra-esportes.webp" muted loop playsinline preload="none" data-src="videos/quadra-esportes.mp4" aria-label="Vídeo da quadra poliesportiva e área de esportes"></video>
+                </div>
+                <div class="hero-slide" data-title="Esportes & Área Verde" data-duration="10000">
+                    <video class="hero-video" poster="videos/posters/percurso-esportes-area-verde.webp" muted loop playsinline preload="none" data-src="videos/percurso-esportes-area-verde.mp4" aria-label="Vídeo de percurso 3D pelas quadras esportivas e área verde"></video>
+                </div>
+
+                <!-- Barra de progresso sincronizada com a transição -->
+                <div class="hero-progress-track" aria-hidden="true">
+                    <div class="hero-progress-bar" id="hero-progress-bar"></div>
                 </div>
 
                 <!-- Botões de Navegação -->
-                <button class="hero-ctrl hero-prev" aria-label="Slide anterior">
+                <button type="button" class="hero-ctrl hero-prev" aria-label="Vídeo anterior">
                     <i data-lucide="chevron-left"></i>
                 </button>
-                <button class="hero-ctrl hero-next" aria-label="Próximo slide">
+                <button type="button" class="hero-ctrl hero-next" aria-label="Próximo vídeo">
                     <i data-lucide="chevron-right"></i>
                 </button>
 
                 <!-- Indicadores (Bolinhas) -->
-                <div class="hero-indicators" role="tablist" aria-label="Seletores de slide">
-                    <button class="hero-dot active" role="tab" aria-selected="true" aria-label="Slide 1: Fachada"></button>
-                    <button class="hero-dot" role="tab" aria-selected="false" aria-label="Slide 2: Lobby"></button>
-                    <button class="hero-dot" role="tab" aria-selected="false" aria-label="Slide 3: Área de lazer"></button>
-                    <button class="hero-dot" role="tab" aria-selected="false" aria-label="Slide 4: Bar molhado"></button>
-                    <button class="hero-dot" role="tab" aria-selected="false" aria-label="Slide 5: Área externa"></button>
-                    <button class="hero-dot" role="tab" aria-selected="false" aria-label="Slide 6: Restaurante"></button>
-                    <button class="hero-dot" role="tab" aria-selected="false" aria-label="Slide 7: Espaço kids"></button>
-                    <button class="hero-dot" role="tab" aria-selected="false" aria-label="Slide 8: Quadra poliesportiva"></button>
-                    <button class="hero-dot" role="tab" aria-selected="false" aria-label="Slide 9: Bloco de hospedagem"></button>
+                <div class="hero-indicators" role="tablist" aria-label="Seletores de vídeo">
+                    <button type="button" class="hero-dot active" role="tab" aria-selected="true" aria-label="Vídeo 1: Fachada & Chegada"></button>
+                    <button type="button" class="hero-dot" role="tab" aria-selected="false" aria-label="Vídeo 2: Área de Lazer"></button>
+                    <button type="button" class="hero-dot" role="tab" aria-selected="false" aria-label="Vídeo 3: Piscina Principal"></button>
+                    <button type="button" class="hero-dot" role="tab" aria-selected="false" aria-label="Vídeo 4: Percurso Piscinas & Bar Molhado"></button>
+                    <button type="button" class="hero-dot" role="tab" aria-selected="false" aria-label="Vídeo 5: Restaurante de Dia"></button>
+                    <button type="button" class="hero-dot" role="tab" aria-selected="false" aria-label="Vídeo 6: Restaurante à Noite"></button>
+                    <button type="button" class="hero-dot" role="tab" aria-selected="false" aria-label="Vídeo 7: Varanda dos Quartos"></button>
+                    <button type="button" class="hero-dot" role="tab" aria-selected="false" aria-label="Vídeo 8: Espaço Kids"></button>
+                    <button type="button" class="hero-dot" role="tab" aria-selected="false" aria-label="Vídeo 9: Quadra Poliesportiva"></button>
+                    <button type="button" class="hero-dot" role="tab" aria-selected="false" aria-label="Vídeo 10: Esportes & Área Verde"></button>
                 </div>
             </div>
 
@@ -578,7 +600,7 @@
     </section>
 
     <!-- ====================================================================
-         5. SEÇÃO: GALERIA DE FOTOS & RENDERS 3D COM LIGHTBOX
+         5. SEÇÃO: GALERIA DE FOTOS & VÍDEOS COM ABAS E LIGHTBOX
          ==================================================================== -->
     <section class="gallery-section" id="galeria">
         <div class="container">
@@ -586,86 +608,114 @@
                 <span class="section-tag">Perspectivas do Projeto</span>
                 <h2 class="section-title">Conheça o Paraíso</h2>
                 <p class="section-subtitle">
-                    Renders e registros visuais do empreendimento arquitetônico Flor de Sal. Clique em qualquer imagem para ampliar em alta definição.
+                    Renders, perspectivas e vídeos em movimento do empreendimento arquitetônico Flor de Sal. Alterne entre fotos e vídeos ou clique para visualizar em tela cheia.
                 </p>
             </div>
 
-            <div class="gallery-grid reveal">
-                <!-- Item 1: Bar Molhado à noite -->
-                <div class="gallery-item" 
-                     tabindex="0" 
-                     role="button" 
-                     aria-label="Ampliar foto do Bar Molhado à noite"
-                     data-img-src="fotos/galeria/bar-molhado-noite.webp" 
-                     data-img-title="Bar Molhado à Noite" 
-                     data-img-desc="Bar dentro da piscina com luminárias de fibra natural acesas ao anoitecer.">
-                    <img src="fotos/galeria/bar-molhado-noite.webp" alt="Bar Molhado à noite" loading="lazy">
-                    <div class="gallery-overlay">
-                        <span class="gallery-tag">Bar Molhado</span>
-                        <h4 class="gallery-caption">Bar Molhado à Noite</h4>
-                    </div>
-                    <div class="gallery-zoom-icon"><i data-lucide="maximize-2"></i></div>
-                </div>
-
-                <!-- Item 2: Restaurante à noite -->
-                <div class="gallery-item" 
-                     tabindex="0" 
-                     role="button" 
-                     aria-label="Ampliar foto do Restaurante à noite"
-                     data-img-src="fotos/galeria/restaurante-noite.webp" 
-                     data-img-title="Restaurante à Noite" 
-                     data-img-desc="Salão do restaurante com iluminação intimista, mobiliário em madeira e palhinha.">
-                    <img src="fotos/galeria/restaurante-noite.webp" alt="Restaurante à noite" loading="lazy">
-                    <div class="gallery-overlay">
-                        <span class="gallery-tag">Gastronomia</span>
-                        <h4 class="gallery-caption">Restaurante à Noite</h4>
-                    </div>
-                    <div class="gallery-zoom-icon"><i data-lucide="maximize-2"></i></div>
-                </div>
-
-                <!-- Item 3: Área de lazer à noite -->
-                <div class="gallery-item" 
-                     tabindex="0" 
-                     role="button" 
-                     aria-label="Ampliar foto da Área de Lazer à noite"
-                     data-img-src="fotos/galeria/area-de-lazer-noite.webp" 
-                     data-img-title="Área de Lazer à Noite" 
-                     data-img-desc="Piscinas iluminadas e paisagismo com coqueiros sob a luz noturna.">
-                    <img src="fotos/galeria/area-de-lazer-noite.webp" alt="Área de Lazer à noite" loading="lazy">
-                    <div class="gallery-overlay">
-                        <span class="gallery-tag">Lazer</span>
-                        <h4 class="gallery-caption">Área de Lazer à Noite</h4>
-                    </div>
-                    <div class="gallery-zoom-icon"><i data-lucide="maximize-2"></i></div>
-                </div>
-
-                <!-- Item 4: Fachada à noite -->
-                <div class="gallery-item" 
-                     tabindex="0" 
-                     role="button" 
-                     aria-label="Ampliar foto da Fachada à noite"
-                     data-img-src="fotos/galeria/fachada-noite.webp" 
-                     data-img-title="Fachada à Noite" 
-                     data-img-desc="Pórtico de acesso em pedra natural com o emblema do Flor de Sal iluminado.">
-                    <img src="fotos/galeria/fachada-noite.webp" alt="Fachada do hotel à noite" loading="lazy">
-                    <div class="gallery-overlay">
-                        <span class="gallery-tag">Arquitetura</span>
-                        <h4 class="gallery-caption">Fachada à Noite</h4>
-                    </div>
-                    <div class="gallery-zoom-icon"><i data-lucide="maximize-2"></i></div>
-                </div>
-
-                <!-- Destaques da página inicial (até 4 fotos é o ideal).
-                     As demais fotos ficam em galeria.html → edite js/fotos.js. -->
+            <!-- Abas da Galeria: Fotos | Vídeos -->
+            <div class="gallery-media-tabs reveal" role="tablist" aria-label="Alternar entre galeria de fotos e galeria de vídeos">
+                <button type="button" class="gallery-media-tab is-active" id="home-tab-fotos" role="tab" aria-selected="true" aria-controls="home-panel-fotos" tabindex="0" data-gallery-tab="fotos">
+                    <i data-lucide="images"></i>
+                    <span>Fotos</span>
+                </button>
+                <button type="button" class="gallery-media-tab" id="home-tab-videos" role="tab" aria-selected="false" aria-controls="home-panel-videos" tabindex="-1" data-gallery-tab="videos">
+                    <i data-lucide="clapperboard"></i>
+                    <span>Vídeos</span>
+                    <small class="tab-count" id="home-videos-count">10</small>
+                </button>
             </div>
 
-            <!-- Fotos em destaque acima. A galeria completa fica em galeria.html
-                 (para adicionar fotos lá, edite apenas js/fotos.js). -->
-            <div class="gallery-full-link-wrap">
-                <a href="galeria.html" class="btn btn-secondary">
-                    <i data-lucide="images"></i>
-                    <span>Ver galeria completa</span>
-                </a>
+            <!-- Painel 1: Fotos em destaque -->
+            <div class="gallery-tab-panel is-active" id="home-panel-fotos" role="tabpanel" aria-labelledby="home-tab-fotos">
+                <div class="gallery-grid reveal">
+                    <!-- Item 1: Bar Molhado à noite -->
+                    <div class="gallery-item" 
+                         tabindex="0" 
+                         role="button" 
+                         aria-label="Ampliar foto do Bar Molhado à noite"
+                         data-img-src="fotos/galeria/bar-molhado-noite.webp" 
+                         data-img-title="Bar Molhado à Noite" 
+                         data-img-desc="Bar dentro da piscina com luminárias de fibra natural acesas ao anoitecer.">
+                        <img src="fotos/galeria/bar-molhado-noite.webp" alt="Bar Molhado à noite" loading="lazy">
+                        <div class="gallery-overlay">
+                            <span class="gallery-tag">Bar Molhado</span>
+                            <h4 class="gallery-caption">Bar Molhado à Noite</h4>
+                        </div>
+                        <div class="gallery-zoom-icon"><i data-lucide="maximize-2"></i></div>
+                    </div>
+
+                    <!-- Item 2: Restaurante à noite -->
+                    <div class="gallery-item" 
+                         tabindex="0" 
+                         role="button" 
+                         aria-label="Ampliar foto do Restaurante à noite"
+                         data-img-src="fotos/galeria/restaurante-noite.webp" 
+                         data-img-title="Restaurante à Noite" 
+                         data-img-desc="Salão do restaurante com iluminação intimista, mobiliário em madeira e palhinha.">
+                        <img src="fotos/galeria/restaurante-noite.webp" alt="Restaurante à noite" loading="lazy">
+                        <div class="gallery-overlay">
+                            <span class="gallery-tag">Gastronomia</span>
+                            <h4 class="gallery-caption">Restaurante à Noite</h4>
+                        </div>
+                        <div class="gallery-zoom-icon"><i data-lucide="maximize-2"></i></div>
+                    </div>
+
+                    <!-- Item 3: Área de lazer à noite -->
+                    <div class="gallery-item" 
+                         tabindex="0" 
+                         role="button" 
+                         aria-label="Ampliar foto da Área de Lazer à noite"
+                         data-img-src="fotos/galeria/area-de-lazer-noite.webp" 
+                         data-img-title="Área de Lazer à Noite" 
+                         data-img-desc="Piscinas iluminadas e paisagismo com coqueiros sob a luz noturna.">
+                        <img src="fotos/galeria/area-de-lazer-noite.webp" alt="Área de Lazer à noite" loading="lazy">
+                        <div class="gallery-overlay">
+                            <span class="gallery-tag">Lazer</span>
+                            <h4 class="gallery-caption">Área de Lazer à Noite</h4>
+                        </div>
+                        <div class="gallery-zoom-icon"><i data-lucide="maximize-2"></i></div>
+                    </div>
+
+                    <!-- Item 4: Fachada à noite -->
+                    <div class="gallery-item" 
+                         tabindex="0" 
+                         role="button" 
+                         aria-label="Ampliar foto da Fachada à noite"
+                         data-img-src="fotos/galeria/fachada-noite.webp" 
+                         data-img-title="Fachada à Noite" 
+                         data-img-desc="Pórtico de acesso em pedra natural com o emblema do Flor de Sal iluminado.">
+                        <img src="fotos/galeria/fachada-noite.webp" alt="Fachada do hotel à noite" loading="lazy">
+                        <div class="gallery-overlay">
+                            <span class="gallery-tag">Arquitetura</span>
+                            <h4 class="gallery-caption">Fachada à Noite</h4>
+                        </div>
+                        <div class="gallery-zoom-icon"><i data-lucide="maximize-2"></i></div>
+                    </div>
+
+                    <!-- Destaques da página inicial (até 4 fotos é o ideal).
+                         As demais fotos ficam em galeria.html → edite js/fotos.js. -->
+                </div>
+
+                <!-- Fotos em destaque acima. A galeria completa fica em galeria.html
+                     (para adicionar fotos lá, edite apenas js/fotos.js). -->
+                <div class="gallery-full-link-wrap">
+                    <a href="galeria.html" class="btn btn-secondary">
+                        <i data-lucide="images"></i>
+                        <span>Ver galeria completa</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Painel 2: Vídeos em destaque (preenchido a partir de js/videos.js) -->
+            <div class="gallery-tab-panel" id="home-panel-videos" role="tabpanel" aria-labelledby="home-tab-videos" hidden>
+                <div class="gallery-video-grid" id="home-videos-grid"></div>
+
+                <div class="gallery-full-link-wrap">
+                    <a href="galeria.html?aba=videos" class="btn btn-secondary">
+                        <i data-lucide="clapperboard"></i>
+                        <span>Ver galeria completa de vídeos</span>
+                    </a>
+                </div>
             </div>
         </div>
     </section>
@@ -716,6 +766,7 @@
                     <li><a href="#experiencias" class="footer-link">Experiências</a></li>
                     <li><a href="#galeria" class="footer-link">Galeria</a></li>
                     <li><a href="galeria.html" class="footer-link">Galeria Completa</a></li>
+                    <li><a href="galeria.html?aba=videos" class="footer-link">Galeria de Vídeos</a></li>
                 </ul>
             </div>
 
@@ -810,34 +861,36 @@
     </div>
 
     <!-- ====================================================================
-         MODAL LIGHTBOX: VISUALIZADOR EM TELA CHEIA DA GALERIA
+         MODAL LIGHTBOX: VISUALIZADOR EM TELA CHEIA DA GALERIA (FOTOS E VÍDEOS)
          ==================================================================== -->
-    <div class="lightbox-modal" id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Visualizador de Imagens">
+    <div class="lightbox-modal" id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Visualizador de Mídia">
         <div class="lightbox-content">
-            <button class="lightbox-close" id="lightbox-close" aria-label="Fechar visualizador">
+            <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Fechar visualizador">
                 <i data-lucide="x"></i>
             </button>
 
-            <button class="lightbox-nav-btn lightbox-prev" id="lightbox-prev" aria-label="Imagem anterior">
+            <button type="button" class="lightbox-nav-btn lightbox-prev" id="lightbox-prev" aria-label="Item anterior">
                 <i data-lucide="chevron-left"></i>
             </button>
-            <button class="lightbox-nav-btn lightbox-next" id="lightbox-next" aria-label="Próxima imagem">
+            <button type="button" class="lightbox-nav-btn lightbox-next" id="lightbox-next" aria-label="Próximo item">
                 <i data-lucide="chevron-right"></i>
             </button>
 
-            <div class="lightbox-img-wrap">
+            <div class="lightbox-img-wrap" id="lightbox-media-wrap">
                 <img src="" alt="" id="lightbox-image">
+                <video id="lightbox-video" controls playsinline loop preload="metadata" hidden></video>
             </div>
 
             <div class="lightbox-info">
-                <h3 class="lightbox-title" id="lightbox-title">Título da Imagem</h3>
+                <h3 class="lightbox-title" id="lightbox-title">Título da Mídia</h3>
                 <p class="lightbox-desc" id="lightbox-desc">Legenda descritiva do ambiente arquitetônico.</p>
                 <span class="lightbox-counter" id="lightbox-counter" aria-live="polite">1 / 1</span>
             </div>
         </div>
     </div>
 
-    <!-- Script Principal do Projeto -->
+    <!-- Lista de Vídeos e Script Principal do Projeto -->
+    <script src="js/videos.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>

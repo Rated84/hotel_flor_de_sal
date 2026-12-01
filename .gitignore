@@ -8,6 +8,10 @@ naomexer/**
 # --- Originais pesados das fotos (o site usa as versões .webp otimizadas em fotos/) ---
 originais/
 
+# --- Originais pesados dos vídeos (o site usa as versões .mp4 comprimidas em videos/) ---
+videos/VIDEOS/
+videos/originais/
+
 # --- Build local do GitHub Pages (gerado pelo workflow) ---
 _site/
 

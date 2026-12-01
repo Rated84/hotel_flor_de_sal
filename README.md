@@ -19,8 +19,8 @@ A proposta une arquitetura bioclimática, materiais vernaculares contemporâneos
   - Menu lateral no computador e menu suspenso no celular;
   - *Scroll spy* que destaca a seção ativa em tempo real.
 
-- **Hero & Carrossel Interativo:**
-  - Carrossel suave em transição com suporte a *touch swipe*, pausa ao passar o mouse e controles por botões e indicadores;
+- **Hero & Carrossel Cinematográfico de Vídeos:**
+  - Carrossel com vídeos otimizados em MP4 (H.264) e capas `.webp`, com animações direcionais de transição (*reveal* + paralaxe), barra de progresso sincronizada, legenda dinâmica, botão pausar/reproduzir, suporte a *touch swipe* e pausa automática ao passar o mouse ou sair da tela;
   - Cartão de destaque em *glassmorphism* com tipografia elegante e badges temáticas.
 
 - **Simulador de Reserva (Booking Bar & Modal):**
@@ -38,15 +38,16 @@ A proposta une arquitetura bioclimática, materiais vernaculares contemporâneos
   - Navegação entre abas por clique ou setas do teclado (`ArrowLeft` / `ArrowRight`).
 
 - **Galeria de Destaques (página inicial):**
-  - Seleção de renders com visualizador em tela cheia (*lightbox*), contador de fotos, navegação por teclado (`Esc` fecha, setas navegam) e *swipe* no celular;
-  - Botão **"Ver galeria completa"** que leva à página `galeria.html`.
+  - Abas **Fotos** e **Vídeos** com prévia animada ao passar o mouse e visualizador unificado em tela cheia (*lightbox* com player nativo de vídeo), contador, navegação por teclado (`Esc` fecha, setas navegam) e *swipe* no celular;
+  - Botões que levam à galeria completa (`galeria.html`) ou diretamente à aba de vídeos (`galeria.html?aba=videos`).
 
 - **Galeria Completa (`galeria.html`):**
-  - Mosaico (*masonry*) que respeita a proporção original de cada imagem, sem cortes;
-  - **Filtros por categoria** gerados automaticamente (Todos, Quartos, Lazer, Gastronomia…), com contagem de fotos;
-  - Lightbox que navega apenas pelas fotos do filtro ativo;
-  - Link direto para uma categoria: `galeria.html?categoria=Quartos`;
-  - Fotos carregadas a partir de uma lista em `js/fotos.js` — adicionar uma imagem é acrescentar uma linha.
+  - Abas principais **Fotos** e **Vídeos**, com contagem automática e link direto (`galeria.html?aba=videos`);
+  - Na aba **Fotos**: mosaico (*masonry*) que respeita a proporção original de cada imagem, sem cortes;
+  - Na aba **Vídeos**: grade 16:9 com capas `.webp`, selo de duração, prévia ao passar o mouse e player em tela cheia;
+  - **Filtros por categoria** gerados automaticamente para fotos e vídeos (Todos, Arquitetura, Lazer, Gastronomia…), com contagem;
+  - Lightbox que navega apenas pelos itens do filtro ativo;
+  - Listas centralizadas em `js/fotos.js` e `js/videos.js`.
 
 - **Tipografia Refinada:**
   - Textos corridos justificados com hifenização automática em português (também no celular);
@@ -78,9 +79,13 @@ hotel_flor_de_sal/
 ├── css/
 │   └── style.css           # Design System, variáveis, layout e responsividade (as duas páginas)
 ├── js/
-│   ├── main.js             # Navbar, carrossel, abas, reserva e lightbox da página inicial
+│   ├── main.js             # Navbar, carrossel de vídeos, abas, reserva e lightbox da página inicial
 │   ├── fotos.js            # ⭐ Lista de fotos da galeria completa (edite aqui para adicionar)
-│   └── galeria.js          # Monta o mosaico, os filtros e o lightbox da galeria.html
+│   ├── videos.js           # ⭐ Lista de vídeos da galeria (edite aqui para adicionar)
+│   └── galeria.js          # Monta as abas Fotos/Vídeos, filtros e lightbox da galeria.html
+├── videos/
+│   ├── *.mp4               # Vídeos comprimidos (H.264, 720p, faststart) — carrossel e galeria
+│   └── posters/            # Capas otimizadas (.webp) de cada vídeo
 ├── fotos/
 │   ├── logos/              # Logotipos do hotel e de cada acomodação
 │   ├── galeria/            # Renders das áreas comuns (WebP otimizado) — carrossel e galeria
@@ -142,7 +147,7 @@ E acessar no seu navegador: `http://localhost:8080` (galeria completa em `http:/
 
 ## 🚀 Publicação no GitHub Pages
 
-O site publicado é a versão estática da raiz: todas as páginas `*.html` (`index.html`, `galeria.html`…), `favicon.svg`, `css/`, `js/` e `fotos/`. O workflow `.github/workflows/pages.yml` prepara esses arquivos e publica automaticamente a cada atualização da branch `main`; `react-app/` fica fora do artefato.
+O site publicado é a versão estática da raiz: todas as páginas `*.html` (`index.html`, `galeria.html`…), `favicon.svg`, `css/`, `js/`, `fotos/` e `videos/` (apenas as versões comprimidas). O workflow `.github/workflows/pages.yml` prepara esses arquivos e publica automaticamente a cada atualização da branch `main`; `react-app/` e os vídeos originais (`videos/VIDEOS/`) ficam fora do artefato.
 
 Na configuração do repositório, selecione **Settings → Pages → Build and deployment → Source → GitHub Actions**. Depois, acompanhe a execução em **Actions → Publish static site to GitHub Pages**. O endereço publicado aparece no ambiente `github-pages` da execução.
 

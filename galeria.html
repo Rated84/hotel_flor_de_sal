@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#eee4d2">
 
-    <title>Galeria | Flor de Sal Hotel — Beach Resort &amp; Spa</title>
-    <meta name="description" content="Galeria completa de renders e perspectivas do projeto arquitetônico Flor de Sal Hotel, na Costa Branca potiguar.">
+    <title>Galeria de Fotos e Vídeos | Flor de Sal Hotel — Beach Resort &amp; Spa</title>
+    <meta name="description" content="Galeria completa de renders, perspectivas e vídeos do projeto arquitetônico Flor de Sal Hotel, na Costa Branca potiguar.">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Galeria | Flor de Sal Hotel">
@@ -44,17 +44,45 @@
             <span class="section-tag">Perspectivas do Projeto</span>
             <h1 class="section-title">Galeria Completa</h1>
             <p class="section-subtitle">
-                Renders e registros visuais do empreendimento arquitetônico Flor de Sal. Filtre por ambiente e clique em qualquer imagem para ampliar.
+                Renders, perspectivas e vídeos em movimento do empreendimento arquitetônico Flor de Sal. Alterne entre fotos e vídeos, filtre por ambiente e clique para abrir em tela cheia.
             </p>
         </div>
 
-        <!-- Filtros (gerados automaticamente a partir das categorias em js/fotos.js) -->
-        <div class="gp-filters" id="gp-filters" role="toolbar" aria-label="Filtrar fotos por categoria"></div>
+        <!-- Abas principais: Fotos | Vídeos -->
+        <div class="gp-media-tabs" id="gp-media-tabs" role="tablist" aria-label="Alternar entre Fotos e Vídeos">
+            <button type="button" class="gp-media-tab is-active" id="gp-tab-fotos" role="tab" aria-selected="true" aria-controls="gp-panel-fotos" tabindex="0" data-media-tab="fotos">
+                <i data-lucide="images"></i>
+                <span>Fotos</span>
+                <small id="gp-count-fotos">0</small>
+            </button>
+            <button type="button" class="gp-media-tab" id="gp-tab-videos" role="tab" aria-selected="false" aria-controls="gp-panel-videos" tabindex="-1" data-media-tab="videos">
+                <i data-lucide="clapperboard"></i>
+                <span>Vídeos</span>
+                <small id="gp-count-videos">0</small>
+            </button>
+        </div>
 
-        <!-- Grade em mosaico (gerada automaticamente a partir de js/fotos.js) -->
-        <div class="gp-masonry" id="gp-masonry" aria-live="polite"></div>
+        <!-- Painel: Fotos -->
+        <div class="gp-tab-panel is-active" id="gp-panel-fotos" role="tabpanel" aria-labelledby="gp-tab-fotos">
+            <!-- Filtros (gerados automaticamente a partir das categorias em js/fotos.js) -->
+            <div class="gp-filters" id="gp-filters" role="toolbar" aria-label="Filtrar fotos por categoria"></div>
 
-        <p class="gp-empty" id="gp-empty" hidden>Nenhuma foto nesta categoria ainda.</p>
+            <!-- Grade em mosaico (gerada automaticamente a partir de js/fotos.js) -->
+            <div class="gp-masonry" id="gp-masonry" aria-live="polite"></div>
+
+            <p class="gp-empty" id="gp-empty" hidden>Nenhuma foto nesta categoria ainda.</p>
+        </div>
+
+        <!-- Painel: Vídeos -->
+        <div class="gp-tab-panel" id="gp-panel-videos" role="tabpanel" aria-labelledby="gp-tab-videos" hidden>
+            <!-- Filtros (gerados automaticamente a partir das categorias em js/videos.js) -->
+            <div class="gp-filters" id="gp-video-filters" role="toolbar" aria-label="Filtrar vídeos por categoria"></div>
+
+            <!-- Grade cinematográfica 16:9 de vídeos -->
+            <div class="gp-video-grid" id="gp-video-grid" aria-live="polite"></div>
+
+            <p class="gp-empty" id="gp-video-empty" hidden>Nenhum vídeo nesta categoria ainda.</p>
+        </div>
 
         <div class="gp-bottom-cta">
             <a href="index.html#quartos" class="btn btn-primary">
@@ -68,20 +96,21 @@
         Flor de Sal Hotel © 2026 — Projeto Acadêmico de Arquitetura &amp; Urbanismo • <strong>UFERSA</strong> · Trabalho Estudantil Sem Fins Comerciais
     </footer>
 
-    <!-- Visualizador em tela cheia (mesmo estilo da página inicial) -->
-    <div class="lightbox-modal" id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Visualizador de Imagens">
+    <!-- Visualizador em tela cheia (fotos e vídeos) -->
+    <div class="lightbox-modal" id="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Visualizador de Mídia">
         <div class="lightbox-content">
-            <button class="lightbox-close" id="lightbox-close" aria-label="Fechar visualizador">
+            <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Fechar visualizador">
                 <i data-lucide="x"></i>
             </button>
-            <button class="lightbox-nav-btn lightbox-prev" id="lightbox-prev" aria-label="Imagem anterior">
+            <button type="button" class="lightbox-nav-btn lightbox-prev" id="lightbox-prev" aria-label="Item anterior">
                 <i data-lucide="chevron-left"></i>
             </button>
-            <button class="lightbox-nav-btn lightbox-next" id="lightbox-next" aria-label="Próxima imagem">
+            <button type="button" class="lightbox-nav-btn lightbox-next" id="lightbox-next" aria-label="Próximo item">
                 <i data-lucide="chevron-right"></i>
             </button>
-            <div class="lightbox-img-wrap">
+            <div class="lightbox-img-wrap" id="lightbox-media-wrap">
                 <img src="" alt="" id="lightbox-image">
+                <video id="lightbox-video" controls playsinline loop preload="metadata" hidden></video>
             </div>
             <div class="lightbox-info">
                 <h3 class="lightbox-title" id="lightbox-title"></h3>
@@ -92,6 +121,7 @@
     </div>
 
     <script src="js/fotos.js"></script>
+    <script src="js/videos.js"></script>
     <script src="js/galeria.js"></script>
 </body>
 </html>

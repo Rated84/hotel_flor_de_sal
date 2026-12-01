@@ -25,7 +25,8 @@ jobs:
         run: |
           mkdir -p _site
           cp *.html favicon.svg _site/
-          cp -R css js fotos _site/
+          cp -R css js fotos videos _site/
+          rm -rf _site/videos/VIDEOS _site/videos/originais
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
